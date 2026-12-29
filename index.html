@@ -20,7 +20,7 @@ pre{white-space:pre-wrap;background:#0b1220;border-radius:12px;padding:12px;min-
 <div class="sub" id="estimate"></div>
 <button class="red" onclick="autoIdea()">🎲 Ide Otomatis</button>
 <button onclick="makePackage()">✨ Auto Susun Prompt (0 kr)</button>
-<button class="alt" onclick="sendFlow()">▶ Kirim ke Flow Akun Ini</button>
+<button class="alt" onclick="sendFlow()">▶ Buka Generator Flow Akun Ini</button>
 </div>
 <div class="card"><b style="color:#22d3ee">PREVIEW 9:16 • UJI VISUAL</b><div class="preview"><div class="sil" id="sil">🦸</div><b id="prevTitle">THE MYSTERY</b><div class="sub" id="prevSub">Komik Amerika vintage</div></div>
 <button>1. Generate Keyframe (0 Kredit)</button><button class="alt">3. Render Animasi</button></div>
@@ -42,6 +42,6 @@ $('out').textContent=pkg;localStorage.setItem('nvgenesis_package',pkg);return pk
 const IDEAS=['A lighthouse keeper finds a door in the sea','A frozen train arrives with no driver','A giant shadow steals every sound in the city','An explorer finds a red river in a glacier','A town where every clock stopped','A ghost ship sails through a storm','Footprints in snow walk backwards','A door in a foggy forest leads to a frozen city'];
 function autoIdea(){$('brief').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];makePackage()}
 function copyPackage(){navigator.clipboard.writeText(makePackage());alert('Paket disalin')}
-function sendFlow(){makePackage();window.open('https://flow.google.com/?authuser='+encodeURIComponent($('account').value),'_blank')}
+function sendFlow(){makePackage();window.open('https://flow.google.com/shared/tool/58e816a1-f1fc-44de-9758-e418d751b61f?authuser='+encodeURIComponent($('account').value),'_blank')}
 autoIdea();refresh();
 </script></body></html>
