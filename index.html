@@ -1,32 +1,47 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NV Genesis Studio Launcher v4.0</title><style>body{margin:0;font-family:system-ui;background:#0b0f17;color:#eef2ff}main{max-width:820px;margin:auto;padding:16px}.card{background:#151c2b;border:1px solid #2a3550;border-radius:18px;padding:18px;margin:14px 0}h1{font-size:24px;margin:0}.sub{color:#9fb0d0}label{display:block;margin:14px 0 6px;color:#cbd7f5}select,textarea,input{width:100%;box-sizing:border-box;background:#0e1422;color:#fff;border:1px solid #34415f;border-radius:12px;padding:12px}button{background:#e11d48;color:#fff;border:0;border-radius:12px;padding:13px 16px;font-weight:700;margin:8px 6px 0 0}button.alt{background:#0891b2}pre{white-space:pre-wrap;background:#0e1422;border-radius:12px;padding:12px;min-height:80px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}.ok{color:#4ade80}</style></head><body><main>
-<div class="card"><h1>NV Genesis Studio</h1><div class="sub">Launcher Generator v4.0 • update pusat, semua akun memakai versi ini • <span id="ver">memuat…</span></div>
-<label>Mode</label><select id="mode"><option value="youtube">YouTube — Earth’s Greatest Mysteries</option><option value="ugc">TikTok — UGC Affiliate</option></select>
-<label>Preset Visual YouTube</label><select id="preset"><option value="comic">Komik (Default)</option><option value="shadow">CINEMATIC SHADOW PUPPET</option></select>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NV Genesis Studio Launcher v4.0</title><style>
+body{margin:0;font-family:system-ui;background:#070b12;color:#eef2ff}main{max-width:900px;margin:auto;padding:14px}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.chip{background:#132033;border:1px solid #24365a;border-radius:999px;padding:8px 14px;font-weight:700}.chip.on{background:#0891b2}.chip.gold{background:#3a2b07;border-color:#a16207;color:#fde68a}
+.card{background:#101827;border:1px solid #22314f;border-radius:20px;padding:18px;margin:14px 0}h1{font-size:24px;margin:0}.sub{color:#9fb0d0}label{display:block;margin:14px 0 6px;color:#cbd7f5;font-size:13px;letter-spacing:.04em}
+select,textarea,input{width:100%;box-sizing:border-box;background:#0b1220;color:#fff;border:1px solid #2b3d61;border-radius:12px;padding:12px}
+button{background:#f59e0b;color:#111;border:0;border-radius:14px;padding:14px 16px;font-weight:800;margin:8px 6px 0 0;width:100%}button.alt{background:#0e7490;color:#fff}button.red{background:#e11d48;color:#fff}
+pre{white-space:pre-wrap;background:#0b1220;border-radius:12px;padding:12px;min-height:80px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+.preview{aspect-ratio:9/16;max-height:520px;margin:auto;background:linear-gradient(180deg,#1e3a5f,#0b1220);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px solid #2b3d61}
+.preview b{font-size:28px;line-height:1.1}.sil{font-size:90px}.ok{color:#4ade80}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+</style></head><body><main>
+<div class="top"><span class="chip gold">● <span id="accChip">Jambi Miners</span></span><span class="chip">Ganti Akun</span><span class="sub" id="ver">memuat…</span></div>
+<div class="tabs"><span class="chip on">🎬 Studio</span><span class="chip gold">🪙 Saldo Kredit</span><span class="chip">▦ Storyboard</span><span class="chip">🎞 Produksi</span><span class="chip on">👥 Akun &amp; Hasil</span></div>
+<div class="card"><h1>NV Genesis Studio</h1><div class="sub">Launcher Generator v4.0 • update pusat, semua akun versi ini</div>
+<label>MODE</label><select id="mode"><option value="youtube">YouTube — Earth’s Greatest Mysteries</option><option value="ugc">TikTok — UGC Affiliate</option></select>
+<label>PRESET VISUAL YOUTUBE</label><select id="preset"><option value="comic">Komik (Default)</option><option value="shadow">CINEMATIC SHADOW PUPPET</option></select>
 <div class="sub" id="presetInfo"></div>
-<label>Akun Flow</label><select id="account"></select>
-<label>Brief / ide cerita</label><textarea id="brief" rows="4" placeholder="Tulis ide video…"></textarea>
-<div class="row"><div><label>Jumlah scene</label><input id="scenes" type="number" min="1" max="12" value="6"></div><div><label>Detik per scene</label><input id="secs" type="number" min="1" max="10" value="5"></div></div>
+<label>AKUN FLOW</label><select id="account"></select>
+<label>BRIEF / IDE CERITA</label><textarea id="brief" rows="4"></textarea>
+<div class="row"><div><label>JUMLAH SCENE</label><input id="scenes" type="number" min="1" max="12" value="6"></div><div><label>DETIK PER SCENE</label><input id="secs" type="number" min="1" max="10" value="5"></div></div>
 <div class="sub" id="estimate"></div>
-<button onclick="autoIdea()">🎲 Ide Otomatis</button><button onclick="makePackage()">Buat Paket</button><button class="alt" onclick="sendFlow()">Kirim ke Flow Akun Ini</button><button class="alt" onclick="copyPackage()">Salin Paket</button>
-<pre id="out">Paket muncul di sini.</pre></div>
-<div class="card"><b>Cara pakai</b><br>1. Pilih mode, gaya visual, akun.<br>2. Isi brief, klik Buat Paket. Ganti gaya = prompt otomatis menyesuaikan.<br>3. Klik Kirim ke Flow Akun Ini: Flow terbuka langsung di akun itu, paket terbawa script Tampermonkey.<br><span class="sub">Render tetap memakai kredit akun Flow aktif dan perlu persetujuanmu. Tanpa script, paket bisa disalin manual.</span></div>
+<button class="red" onclick="autoIdea()">🎲 Ide Otomatis</button>
+<button onclick="makePackage()">✨ Auto Susun Prompt (0 kr)</button>
+<button class="alt" onclick="sendFlow()">▶ Kirim ke Flow Akun Ini</button>
+</div>
+<div class="card"><b style="color:#22d3ee">PREVIEW 9:16 • UJI VISUAL</b><div class="preview"><div class="sil" id="sil">🦸</div><b id="prevTitle">THE MYSTERY</b><div class="sub" id="prevSub">Komik Amerika vintage</div></div>
+<button>1. Generate Keyframe (0 Kredit)</button><button class="alt">3. Render Animasi</button></div>
+<div class="card"><b>Storyboard &amp; Prompt</b><pre id="out"></pre><button class="alt" onclick="copyPackage()">Salin Paket</button></div>
 </main><script>
-const $=id=>document.getElementById(id);let cfg=null;
+const $=id=>document.getElementById(id);
 const ACC=[["Jambi Miners Community","jambiminers@gmail.com"],["Creative Sounds MASTER","creativesounds2023@gmail.com"],["X Blend","xblend8@gmail.com"],["Stick Man","stickman2888@gmail.com"],["Yt Luar","ytluar6@gmail.com"],["Lucu Santuy","lucusantuy@gmail.com"],["Berita Bola","beritabola241023@gmail.com"],["Langkah Nyata","langkahnyata88@gmail.com"],["Motivasi Hidup Kita","visualhistoriesofai@gmail.com"],["Hybrid Full AI","hybridfullai@gmail.com"]];
 $('account').innerHTML=ACC.map(a=>`<option value="${a[1]}">${a[0]} — ${a[1]}</option>`).join('');
-fetch('https://cdn.jsdelivr.net/npm/nv-genesis-loader-config/config.json?ts='+Date.now()).then(r=>r.json()).then(c=>{cfg=c;$('ver').innerHTML='<span class=ok>Update Pusat Aktif v'+c.version+'</span>'}).catch(()=>$('ver').textContent='config offline');
+fetch('https://cdn.jsdelivr.net/npm/nv-genesis-loader-config/config.json?ts='+Date.now()).then(r=>r.json()).then(c=>$('ver').innerHTML='<span class=ok>● Update Pusat: Aktif • v'+c.version+'</span>').catch(()=>$('ver').textContent='config offline');
 function styleRule(){return $('preset').value==='shadow'?'CINEMATIC SHADOW PUPPET: flat pitch-black silhouette cutout characters, no facial detail, stylized painted poster backdrop, dramatic light, adaptive palette, large English poster text, NOT photorealistic':'FULL-ACTION VINTAGE AMERICAN COMIC BOOK ANIMATION 2D: heavy black ink, saturated colors, Ben-Day halftone, dynamic panels, English comic text 3-8 words'}
-function refresh(){ $('presetInfo').textContent=$('preset').value==='shadow'?'Siluet hitam pekat, latar poster, teks Inggris besar.':'Komik Amerika vintage, teks panel Inggris.'; const n=+$('scenes').value||6,s=+$('secs').value||5;$('estimate').textContent=`Total ${n*s} detik • estimasi ${n*s} kredit (360p, 1 kredit/detik)`; if($('brief').value.trim())makePackage(); }
-['mode','preset','scenes','secs'].forEach(id=>$(id).addEventListener('change',refresh));
-function makePackage(){const brief=$('brief').value.trim()||'(brief belum diisi)',n=+$('scenes').value||6,s=+$('secs').value||5,mode=$('mode').value;
+function refresh(){const sh=$('preset').value==='shadow';$('presetInfo').textContent=sh?'Siluet hitam pekat, latar poster, teks Inggris besar.':'Komik Amerika vintage, teks panel Inggris.';$('sil').textContent=sh?'🧍':'🦸';$('prevSub').textContent=sh?'Siluet hitam pekat • poster':'Komik Amerika vintage';$('accChip').textContent=$('account').selectedOptions[0].text.split(' —')[0];const n=+$('scenes').value||6,s=+$('secs').value||5;$('estimate').textContent=`Total ${n*s} detik • estimasi ${n*s} kredit (360p)`;if($('brief').value.trim())makePackage()}
+['mode','preset','scenes','secs','account'].forEach(id=>$(id).addEventListener('change',refresh));
+function makePackage(){const brief=$('brief').value.trim(),n=+$('scenes').value||6,s=+$('secs').value||5,mode=$('mode').value;$('prevTitle').textContent=(brief.split(' ').slice(0,4).join(' ')||'THE MYSTERY').toUpperCase();
 const stages=mode==='youtube'?['Shocking Hook','Mystery Discovery','Investigation','Unexpected Twist','Scientific Reveal','Satisfying Ending']:['Hook masalah','Demo manfaat','Bukti produk','Jawab keberatan','CTA keranjang kuning','Penutup'];
-let board='';for(let i=0;i<n;i++)board+=`Scene ${i+1} (${s}s) — ${stages[i%stages.length]}: perkembangan cerita baru dari brief, satu aksi jelas, kontinuitas karakter/objek/lokasi, teks Inggris aman, ambience+SFX sinkron.\n`;
-const rules=mode==='youtube'?styleRule()+', 9:16, hook 1-3 detik, tiap scene perkembangan baru, tanpa filler, ending berkesan/twist, tanpa VO/dialog/musik, ambience+SFX saja, bedakan fakta/legenda/fiksi.':'UGC Affiliate adaptif non-komik, produk tidak berubah bentuk/warna/logo/kemasan, tanpa klaim palsu, CTA keranjang kuning.';
-const pkg=`NV GENESIS PACKAGE v4.0\nMode: ${mode}\nPreset: ${$('preset').value}\nAkun Flow: ${$('account').value}\nBrief: ${brief}\nAturan visual: ${rules}\n\nSTORYBOARD\n${board}\nEstimasi: ${n*s} kredit (360p)\nQC: keyframe dulu, cek konsistensi, render hanya setelah persetujuan pemilik.`;
-$('out').textContent=pkg;localStorage.setItem('nvgenesis_package',pkg);localStorage.setItem('nvgenesis_account',$('account').value);return pkg}
+let board='';for(let i=0;i<n;i++)board+=`Scene ${i+1} (${s}s) — ${stages[i%stages.length]}: perkembangan baru, satu aksi jelas, kontinuitas terkunci, teks Inggris, ambience+SFX.\n`;
+const rules=mode==='youtube'?styleRule()+', 9:16, hook 1-3 detik, tanpa filler, tanpa VO/dialog/musik.':'UGC adaptif non-komik, produk tidak berubah, tanpa klaim palsu.';
+const pkg=`NV GENESIS PACKAGE v4.0\nMode: ${mode}\nPreset: ${$('preset').value}\nAkun: ${$('account').value}\nBrief: ${brief}\nAturan: ${rules}\n\nSTORYBOARD\n${board}\nEstimasi ${n*s} kredit. QC keyframe dulu, render setelah persetujuan.`;
+$('out').textContent=pkg;localStorage.setItem('nvgenesis_package',pkg);return pkg}
+const IDEAS=['A lighthouse keeper finds a door in the sea','A frozen train arrives with no driver','A giant shadow steals every sound in the city','An explorer finds a red river in a glacier','A town where every clock stopped','A ghost ship sails through a storm','Footprints in snow walk backwards','A door in a foggy forest leads to a frozen city'];
+function autoIdea(){$('brief').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];makePackage()}
 function copyPackage(){navigator.clipboard.writeText(makePackage());alert('Paket disalin')}
 function sendFlow(){makePackage();window.open('https://flow.google.com/?authuser='+encodeURIComponent($('account').value),'_blank')}
-const IDEAS=['A lighthouse keeper finds a door in the sea that opens only at midnight','A frozen train arrives in a desert town with no driver','A giant shadow walks across a sleeping city and steals every sound','An explorer finds a red river flowing out of a glacier','A town where every clock stopped at the same minute','A ghost ship sails through a storm carrying a glowing lantern','A child follows footprints in snow that walk backwards','A door appears in a foggy forest leading to a frozen city'];
-function autoIdea(){$('brief').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];makePackage()}
 autoIdea();refresh();
 </script></body></html>
