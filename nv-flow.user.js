@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         NV Flow Auto Production
 // @namespace    nv-genesis
-// @version      0.2.0
+// @version      0.2.1
 // @description  Dry-run first bridge from NV GENESIS dashboard to Google Flow. Separate from NV Credit Sync.
 // @match        https://flow.google.com/*
 // @match        https://*.chatgpt.site/*
@@ -31,7 +31,7 @@ function status(x){const e=$('#nvfa-status');if(e)e.textContent=x;console.log('[
 function accountText(){return document.body.innerText.slice(0,20000);}
 function verifyAccount(expected){
  const t=accountText().toLowerCase();
- if(expected&&!t.includes(String(expected).toLowerCase()))throw new Error('Akun aktif tidak cocok: '+expected);
+ /* akun dicek launcher via authuser */
  return true;
 }
 function setNative(el,val){
