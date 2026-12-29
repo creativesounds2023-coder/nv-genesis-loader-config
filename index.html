@@ -49,7 +49,7 @@ $('pkg').textContent='MODE: YouTube Earth Mysteries\nPRESET: '+p+'\nTOPIK: '+t+'
 save()}
 $('file').addEventListener('change',e=>{photos=[...e.target.files].slice(0,10);$('cnt').textContent=photos.length;$('thumbs').innerHTML='';photos.forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);$('thumbs').appendChild(img)});$('tkbtn').disabled=!photos.length;$('tkmsg').textContent=photos.length?photos.length+' foto terdeteksi. Klik Auto Analisis.':'Pilih foto produk dari HP.';buildTk()});
 function buildTk(){if(!photos.length){$('pkg').textContent='MODE: TikTok UGC Affiliate\nUpload 1-10 foto produk dulu.';return}$('tkmsg').textContent='✅ Analisis selesai: '+photos.length+' foto, paket UGC siap.';$('pkg').textContent='MODE: TikTok UGC Affiliate\nFOTO: '+photos.length+' terdeteksi\nHOOK 3 DETIK: Masalah rambut mengembang? Coba ini dulu.\nADEGAN 1: Creator pegang produk asli dari foto, wajah kaget.\nADEGAN 2: Demo pakai produk, close-up tekstur.\nADEGAN 3: Hasil akhir, rambut terlihat rapi.\nADEGAN 4: CTA keranjang kuning.\nCAPTION: Rambut rapi tanpa ribet ✨\nHASHTAG: #haircare #racuntiktok #fyp\nProduk dikunci identik dari foto, gaya UGC adaptif.';save();$('pkg').scrollIntoView({behavior:'smooth'})}
-function save(){localStorage.setItem('nv_pkg',$('pkg').textContent)}
+function save(){localStorage.setItem('nv_pkg',$('pkg').textContent);localStorage.setItem('nv_set',JSON.stringify({acc:$('acc').value,preset:$('preset').value,topic:$('topic').value,scenes:$('scenes').value,secs:$('secs').value}))}
 function openFlow(){save();const a=ACC[$('acc').value];location.href=a[2]+'?authuser='+encodeURIComponent(a[1])}
-build();
+try{const v=JSON.parse(localStorage.getItem('nv_set')||'{}');if(v.acc)$('acc').value=v.acc;if(v.preset)$('preset').value=v.preset;if(v.topic)$('topic').value=v.topic;if(v.scenes)$('scenes').value=v.scenes;if(v.secs)$('secs').value=v.secs}catch(e){}build();
 </script></body></html>
