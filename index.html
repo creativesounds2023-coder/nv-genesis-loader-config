@@ -7,7 +7,7 @@
 <label>Brief / ide cerita</label><textarea id="brief" rows="4" placeholder="Tulis ide video…"></textarea>
 <div class="row"><div><label>Jumlah scene</label><input id="scenes" type="number" min="1" max="12" value="6"></div><div><label>Detik per scene</label><input id="secs" type="number" min="1" max="10" value="5"></div></div>
 <div class="sub" id="estimate"></div>
-<button onclick="makePackage()">Buat Paket</button><button class="alt" onclick="sendFlow()">Kirim ke Flow Akun Ini</button><button class="alt" onclick="copyPackage()">Salin Paket</button>
+<button onclick="autoIdea()">🎲 Ide Otomatis</button><button onclick="makePackage()">Buat Paket</button><button class="alt" onclick="sendFlow()">Kirim ke Flow Akun Ini</button><button class="alt" onclick="copyPackage()">Salin Paket</button>
 <pre id="out">Paket muncul di sini.</pre></div>
 <div class="card"><b>Cara pakai</b><br>1. Pilih mode, gaya visual, akun.<br>2. Isi brief, klik Buat Paket. Ganti gaya = prompt otomatis menyesuaikan.<br>3. Klik Kirim ke Flow Akun Ini: Flow terbuka langsung di akun itu, paket terbawa script Tampermonkey.<br><span class="sub">Render tetap memakai kredit akun Flow aktif dan perlu persetujuanmu. Tanpa script, paket bisa disalin manual.</span></div>
 </main><script>
@@ -26,5 +26,7 @@ const pkg=`NV GENESIS PACKAGE v4.0\nMode: ${mode}\nPreset: ${$('preset').value}\
 $('out').textContent=pkg;localStorage.setItem('nvgenesis_package',pkg);localStorage.setItem('nvgenesis_account',$('account').value);return pkg}
 function copyPackage(){navigator.clipboard.writeText(makePackage());alert('Paket disalin')}
 function sendFlow(){makePackage();window.open('https://flow.google.com/?authuser='+encodeURIComponent($('account').value),'_blank')}
-refresh();
+const IDEAS=['A lighthouse keeper finds a door in the sea that opens only at midnight','A frozen train arrives in a desert town with no driver','A giant shadow walks across a sleeping city and steals every sound','An explorer finds a red river flowing out of a glacier','A town where every clock stopped at the same minute','A ghost ship sails through a storm carrying a glowing lantern','A child follows footprints in snow that walk backwards','A door appears in a foggy forest leading to a frozen city'];
+function autoIdea(){$('brief').value=IDEAS[Math.floor(Math.random()*IDEAS.length)];makePackage()}
+autoIdea();refresh();
 </script></body></html>
