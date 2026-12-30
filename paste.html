@@ -1,0 +1,1 @@
+<!doctype html><meta charset=utf-8><title>Paste</title><button id=b style='font-size:24px;padding:20px'>Baca Clipboard</button><pre id=o style='font-size:20px;white-space:pre-wrap'></pre><script>b.onclick=async()=>{try{o.textContent=await navigator.clipboard.readText()}catch(e){o.textContent='ERR '+e}}</script>
